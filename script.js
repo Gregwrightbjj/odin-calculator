@@ -11,7 +11,7 @@ function multiply(first, second) {
 }
 
 function divide(first, second) {
-    // Catch a zero divisor here so we can show a message on the display later.
+    // Send back a message for the display if the user tries to divide by zero.
     if (second === 0) {
         return "Nice try. You can't divide by zero.";
     }
@@ -19,13 +19,8 @@ function divide(first, second) {
     return first / second;
 }
 
-// null means that part of the calculation hasn't been entered yet.
-let firstNumber = null;
-let operator = null;
-let secondNumber = null;
-
 function operate(operation, first, second) {
-    // Match the chosen symbol to the math function it represents.
+    // Call the math function that matches the symbol saved from the button.
     switch (operation) {
         case "+":
             return add(first, second);
@@ -38,41 +33,114 @@ function operate(operation, first, second) {
     }
 }
 
-
-// #display means "find the HTML element whose id is display."
-// We keep a reference to it so we can change what it shows.
 const display = document.querySelector("#display");
-
-// [data-digit] means "find every element that has a data-digit attribute."
-// This gives us the ten number buttons, from 0 through 9.
 const digitButtons = document.querySelectorAll("[data-digit]");
+const operatorButtons = document.querySelectorAll("[data-operator]");
+const equalsButton = document.querySelector('[data-action="equals"]');
+const clearButton = document.querySelector('[data-action="clear"]');
 
-// The quotes make "0" text. While the user is typing, we want to join
-// digits together. Joining "1" and "2" gives "12". Adding 1 and 2 gives 3.
-let currentInput = "0";
+// These hold the three parts of a calculation, such as 12, "+", and 7.
+// null means that part is missing.
+let firstNumber = null;
+let operator = null;
+let secondNumber = null;
 
-// digit is the text from the button the user clicked, such as "7".
+// This holds the digits being typed. An empty string means we're waiting
+// for the next digit. The display can still show the previous number.
+let currentInput = "";
+
 function enterDigit(digit) {
+    // With no operator waiting, typing begins a fresh calculation.
+    // Drop any previous result that was saved as the first number.
+    if (operator === null) {
+        firstNumber = null;
+    }
+
     if (currentInput === "0") {
-        // Replace the starting zero. Clicking 7 changes "0" to "7".
+        // Replace a leading zero so clicking 0 and then 7 shows 7.
         currentInput = digit;
     } else {
-        // += adds the new digit to the end of the existing text.
-        // If we already have "7" and click 2, we get "72".
+        // Join the digits as text. "1" followed by "2" gives "12".
         currentInput += digit;
     }
 
-    // currentInput holds the value in JavaScript.
-    // textContent copies that value onto the screen.
     display.textContent = currentInput;
 }
 
-// Go through the ten number buttons and set up a click listener on each.
-for (const button of digitButtons) {
-    // This little function runs later, every time this button is clicked.
-    button.addEventListener("click", () => {
-        // dataset.digit reads the button's data-digit value.
-        // For example, data-digit="7" passes "7" into enterDigit.
-        enterDigit(button.dataset.digit);
-    });
+function clearCalculator() {
+    // Wipe every piece of the calculation so the next click starts fresh.
+    firstNumber = null;
+    operator = null;
+    secondNumber = null;
+    currentInput = "";
+    display.textContent = "0";
 }
+
+function calculate() {
+    // Equals does nothing until both numbers and an operator are available.
+    // An empty entry is different from the user actually typing zero.
+    if (firstNumber === null || operator === null || currentInput === "") {
+        return false;
+    }
+
+    // Convert the typed text to a number before doing any math.
+    // Otherwise JavaScript could join "12" and "7" into "127".
+    secondNumber = Number(currentInput);
+    const result = operate(operator, firstNumber, secondNumber);
+
+    if (typeof result === "string") {
+        // The divide-by-zero message comes back as text.
+        // Reset the calculation, then show the message in place of zero.
+        clearCalculator();
+        display.textContent = result;
+        return false;
+    }
+
+    // Keep the full result for any follow-up math.
+    // Show up to 12 significant digits to shorten long decimal answers.
+    firstNumber = result;
+    display.textContent = String(Number(result.toPrecision(12)));
+
+    // This pair is finished. Wait for another operator or a fresh digit.
+    operator = null;
+    secondNumber = null;
+    currentInput = "";
+    return true;
+}
+
+function chooseOperator(nextOperator) {
+    if (operator !== null && currentInput !== "") {
+        // Example: in 12 + 7 -, clicking "-" first finishes 12 + 7.
+        // Stop here if that calculation showed an error.
+        if (!calculate()) {
+            return;
+        }
+    } else if (operator === null && currentInput !== "") {
+        // This is the first operator after typing a number. Save that number.
+        firstNumber = Number(currentInput);
+    }
+
+    // Ignore an operator click when there is no number to start from.
+    if (firstNumber === null) {
+        return;
+    }
+
+    // If the user clicks two operators in a row, the second replaces the first.
+    // Empty the entry so the next digit starts the second number.
+    operator = nextOperator;
+    currentInput = "";
+}
+
+for (const button of digitButtons) {
+    // data-digit="7" in HTML becomes button.dataset.digit in JavaScript.
+    button.addEventListener("click", () => enterDigit(button.dataset.digit));
+}
+
+for (const button of operatorButtons) {
+    // The visible × button has data-operator="*", which is what operate expects.
+    button.addEventListener("click", () => chooseOperator(button.dataset.operator));
+}
+
+// Give the browser the functions to run later, when these buttons are clicked.
+equalsButton.addEventListener("click", calculate);
+clearButton.addEventListener("click", clearCalculator);
