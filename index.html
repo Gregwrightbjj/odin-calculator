@@ -6,19 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Calculator</title>
 
-    <!-- Load the CSS file from this same folder. -->
+    <!-- Load the styles from the CSS file in this folder. -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <main class="calculator" aria-label="Calculator">
-        <!-- Show 0 on page load. JavaScript finds this element by its id. -->
+        <!-- JavaScript updates this element whenever the display changes. -->
         <output id="display" aria-label="Display" aria-live="polite">0</output>
 
-        <button type="button" class="clear" data-action="clear">Clear</button>
+        <!-- data-action gives JavaScript a name to use when finding each button. -->
+        <div class="key-row">
+            <button type="button" class="clear" data-action="clear">Clear</button>
+            <button type="button" data-action="backspace" aria-label="Backspace">⌫</button>
+        </div>
 
         <div class="keypad">
-            <!-- data-digit stores the number JavaScript will read later. -->
+            <!-- data-digit is the value JavaScript reads when a number is clicked. -->
             <div class="key-row">
                 <button type="button" data-digit="7">7</button>
                 <button type="button" data-digit="8">8</button>
@@ -30,6 +34,7 @@
                 <button type="button" data-digit="4">4</button>
                 <button type="button" data-digit="5">5</button>
                 <button type="button" data-digit="6">6</button>
+                <!-- The button shows ×, and JavaScript reads * to do the math. -->
                 <button type="button" data-operator="*" aria-label="Multiply">×</button>
             </div>
 
@@ -42,13 +47,14 @@
 
             <div class="key-row">
                 <button type="button" data-digit="0">0</button>
+                <button type="button" data-action="decimal" aria-label="Decimal point">.</button>
                 <button type="button" class="equals" data-action="equals" aria-label="Equals">=</button>
                 <button type="button" data-operator="+" aria-label="Add">+</button>
             </div>
         </div>
     </main>
 
-    <!-- Run the script after the browser has created the display and buttons. -->
+    <!-- Load JavaScript after the browser has created the display and buttons. -->
     <script src="script.js"></script>
 </body>
 

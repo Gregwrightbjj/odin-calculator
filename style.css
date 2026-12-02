@@ -1,4 +1,4 @@
-/* Count padding and borders inside the dimensions we set. */
+/* Include padding and borders in the width and height of each element. */
 * {
     box-sizing: border-box;
 }
@@ -8,7 +8,7 @@ body {
     margin: 0;
     padding: 24px;
 
-    /* Center the calculator on the page using Flexbox. */
+    /* Center the calculator horizontally and vertically. */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -18,14 +18,14 @@ body {
 }
 
 .calculator {
-    /* Use 360px when there's room, and shrink on narrower screens. */
+    /* Use 360px when there is room and shrink to fit a smaller screen. */
     width: min(100%, 360px);
     padding: 20px;
     border-radius: 16px;
     background: #182636;
     box-shadow: 0 16px 32px #18263630;
 
-    /* Stack the display, Clear button, and keypad. */
+    /* Stack the display, the Clear and Backspace row, and the keypad. */
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -38,21 +38,21 @@ body {
     background: #eef5ee;
     color: #182636;
 
-    /* Put the digits on the right, like a calculator display. */
+    /* Align digits on the right and let long messages wrap. */
     text-align: right;
     font: 700 2rem ui-monospace, monospace;
     overflow-wrap: anywhere;
 }
 
 .keypad {
-    /* Stack the four button rows with a gap between them. */
+    /* Stack the four keypad rows. */
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
 .key-row {
-    /* Put the buttons next to each other within a row. */
+    /* Place the buttons side by side inside each row. */
     display: flex;
     gap: 8px;
 }
@@ -68,13 +68,11 @@ button {
 }
 
 .key-row button {
-    /* Give each button one share of the available space. */
+    /* Split the row evenly. Equals now has the same width as its neighbors. */
     flex: 1;
 }
 
-.key-row .equals {
-    /* Give equals two shares, plus the gap it takes the place of. */
-    flex: 2 1 8px;
+.equals {
     background: #a9e4cf;
 }
 
@@ -86,6 +84,12 @@ button {
     background: #ffdbcf;
 }
 
-button:hover {
+button:enabled:hover {
     filter: brightness(0.92);
+}
+
+/* JavaScript disables the decimal button when the entry already has a dot. */
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
 }
