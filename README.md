@@ -2,6 +2,8 @@
 
 A browser calculator built for [The Odin Project’s Foundations Calculator project](https://www.theodinproject.com/lessons/foundations-calculator). The project brings together JavaScript functions, click events, DOM updates, and the logic needed to keep track of a calculation as the user enters it.
 
+**Live demo** [Open the calculator](https://gregwrightbjj.github.io/odin-calculator/)
+
 ## Current progress
 
 The arithmetic is ready to try in the browser Console. The HTML page loads `script.js`, and the script supports addition, subtraction, multiplication, and division. The display and keypad are the next checkpoint.
