@@ -37,3 +37,42 @@ function operate(operation, first, second) {
             return divide(first, second);
     }
 }
+
+
+// #display means "find the HTML element whose id is display."
+// We keep a reference to it so we can change what it shows.
+const display = document.querySelector("#display");
+
+// [data-digit] means "find every element that has a data-digit attribute."
+// This gives us the ten number buttons, from 0 through 9.
+const digitButtons = document.querySelectorAll("[data-digit]");
+
+// The quotes make "0" text. While the user is typing, we want to join
+// digits together. Joining "1" and "2" gives "12". Adding 1 and 2 gives 3.
+let currentInput = "0";
+
+// digit is the text from the button the user clicked, such as "7".
+function enterDigit(digit) {
+    if (currentInput === "0") {
+        // Replace the starting zero. Clicking 7 changes "0" to "7".
+        currentInput = digit;
+    } else {
+        // += adds the new digit to the end of the existing text.
+        // If we already have "7" and click 2, we get "72".
+        currentInput += digit;
+    }
+
+    // currentInput holds the value in JavaScript.
+    // textContent copies that value onto the screen.
+    display.textContent = currentInput;
+}
+
+// Go through the ten number buttons and set up a click listener on each.
+for (const button of digitButtons) {
+    // This little function runs later, every time this button is clicked.
+    button.addEventListener("click", () => {
+        // dataset.digit reads the button's data-digit value.
+        // For example, data-digit="7" passes "7" into enterDigit.
+        enterDigit(button.dataset.digit);
+    });
+}
