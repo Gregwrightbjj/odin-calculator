@@ -5,10 +5,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Calculator</title>
+
+    <!-- Load the CSS file from this same folder. -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- Load the JavaScript file so we can test the math in Chrome. -->
+    <main class="calculator" aria-label="Calculator">
+        <!-- 123 is sample text so you can see what the display looks like. -->
+        <output id="display" aria-label="Display" aria-live="polite">123</output>
+
+        <button type="button" class="clear" data-action="clear">Clear</button>
+
+        <div class="keypad">
+            <!-- data-digit stores the number JavaScript will read later. -->
+            <div class="key-row">
+                <button type="button" data-digit="7">7</button>
+                <button type="button" data-digit="8">8</button>
+                <button type="button" data-digit="9">9</button>
+                <button type="button" data-operator="/" aria-label="Divide">÷</button>
+            </div>
+
+            <div class="key-row">
+                <button type="button" data-digit="4">4</button>
+                <button type="button" data-digit="5">5</button>
+                <button type="button" data-digit="6">6</button>
+                <button type="button" data-operator="*" aria-label="Multiply">×</button>
+            </div>
+
+            <div class="key-row">
+                <button type="button" data-digit="1">1</button>
+                <button type="button" data-digit="2">2</button>
+                <button type="button" data-digit="3">3</button>
+                <button type="button" data-operator="-" aria-label="Subtract">−</button>
+            </div>
+
+            <div class="key-row">
+                <button type="button" data-digit="0">0</button>
+                <button type="button" class="equals" data-action="equals" aria-label="Equals">=</button>
+                <button type="button" data-operator="+" aria-label="Add">+</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Run the script after the browser has created the display and buttons. -->
     <script src="script.js"></script>
 </body>
 
