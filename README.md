@@ -4,49 +4,49 @@ A browser calculator built for [The Odin Project’s Foundations Calculator proj
 
 **Live demo** [Open the calculator](https://gregwrightbjj.github.io/odin-calculator/)
 
-## Current progress
+## Quick navigation
 
-The arithmetic is ready to try in the browser Console. The HTML page loads `script.js`, and the script supports addition, subtraction, multiplication, and division. The display and keypad are the next checkpoint.
+- [Try the calculator](#try-the-calculator)
+- [Follow a calculation](#follow-a-calculation)
+- [Check the behavior](#check-the-behavior)
+- [Project files](#project-files)
 
-`operate(operation, first, second)` takes an operator and two numbers. A `switch` tells it which arithmetic function to call. For example, `operate("+", 3, 5)` calls `add(3, 5)` and returns `8`. Dividing by zero returns a message the display can show.
+## Try the calculator
 
-The script declares three variables for a calculation in progress:
+Open the live demo or open `index.html` locally. In WSL, run this from the calculator’s project folder.
 
-| Variable | What it stores |
-| --- | --- |
-| `firstNumber` | The number entered before choosing an operator |
-| `operator` | The chosen operation, such as `+` |
-| `secondNumber` | The number entered after choosing an operator |
+```bash
+# Open the saved HTML file in your Windows browser from Ubuntu.
+explorer.exe "$(wslpath -w "$PWD/index.html")"
+```
 
-Each starts as `null`, which means that part of the calculation is still empty. The keypad will fill these values as the user clicks.
+Use the keypad or type digits and operators. **Enter** and **=** calculate. **Backspace** removes the last character in your current entry. **Escape** clears the calculator.
 
-## Try it locally
+## Follow a calculation
 
-1. Open `index.html` in a browser. At this stage, a blank page is expected.
-2. Open **Developer Tools → Console**. In Chrome on Windows, press **F12** and select **Console**.
-3. Type any of the checks below and press **Enter**.
+Try **1 → 2 → + → 7 → =**.
+
+| Button | What the code remembers | What you see |
+| --- | --- | --- |
+| **1**, **2** | The digits are joined as text, so `"1" + "2"` produces `"12"`. | `12` |
+| **+** | Converts the entry to the number `12`, saves it and the operator, then starts a fresh entry. | `12` |
+| **7** | Stores `"7"` in the current entry. | `7` |
+| **=** | Converts `"7"` to a number and calls `operate("+", 12, 7)`. | `19` |
+
+The result stays available for follow-up math. Press **+ → 1 → =** to get **20**. Press a digit immediately after a result to start a new number.
+
+## Check the behavior
 
 | Try | Expected result |
 | --- | --- |
-| `add(3, 5)` | `8` |
-| `subtract(9, 4)` | `5` |
-| `multiply(3, 4)` | `12` |
-| `divide(12, 4)` | `3` |
-| `operate("+", 3, 5)` | `8` |
-| `operate("/", 8, 0)` | `Nice try. You can't divide by zero.` |
-
-## Build plan
-
-- [x] Write the four arithmetic functions and connect them through `operate()`.
-- [x] Set up variables for the two numbers and the selected operator.
-- [ ] Build the display and keypad with digits, operators, equals, and Clear.
-- [ ] Connect digit clicks to the display so pressing `1` and then `2` enters `12`.
-- [ ] Calculate one pair at a time. For example, `12 + 7 - 1 =` shows `19` when the minus button is pressed and `18` at the end.
-- [ ] Round long decimal results, handle early equals and repeated operators, and show a divide-by-zero message. Clear should reset the entire calculation, and a digit pressed after a result should start a fresh number.
-
-Odin’s optional extensions are decimal input, a backspace button, and keyboard controls.
+| `12 + 7 - 1 =` | `19` at the minus key and `18` at the end. This calculator finishes one pair at a time. |
+| `8 / 0 =` | `Nice try. You can't divide by zero.` The display can accept a fresh number afterward. |
+| `0.5 + 0.25 =` | `0.75`. The calculator permits one decimal point per entry. |
+| Type `123`, then press **Backspace**. | `12`. |
+| Press **Clear** after any calculation. | `0`. Pending values and operations also reset. |
 
 ## Project files
 
 - `index.html` is the browser entry point and loads the JavaScript.
-- `script.js` contains the math functions and variables for the calculation.
+- `script.js` connects button and keyboard input to the math functions and updates the display.
+- `style.css` arranges the keypad, display, and button styles.
