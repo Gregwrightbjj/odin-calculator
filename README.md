@@ -16,7 +16,8 @@ A browser calculator built for [The Odin Project’s Foundations Calculator proj
 Open the live demo or open `index.html` locally. In WSL, run this from the calculator’s project folder.
 
 ```bash
-# Open the saved HTML file in your Windows browser from Ubuntu.
+# Open index.html in Windows. Expect a display showing 0 and a keypad.
+# wslpath converts the current project path into one Explorer can open.
 explorer.exe "$(wslpath -w "$PWD/index.html")"
 ```
 
