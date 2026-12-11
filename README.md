@@ -4,6 +4,10 @@ A browser calculator built for [The Odin Project’s Foundations Calculator proj
 
 **Live demo** [Open the calculator](https://gregwrightbjj.github.io/odin-calculator/)
 
+## Visual walkthrough
+
+Try `7`, `2`, `+`, `3`, `=` and look for `75` in the display. [Open the project walkthrough](https://github.com/Gregwrightbjj/Full_Stack/blob/main/PROJECT_CHEAT_SHEETS/odin-calculator.md)
+
 ## Quick navigation
 
 - [Try the calculator](#try-the-calculator)
