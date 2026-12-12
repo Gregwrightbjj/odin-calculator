@@ -33,16 +33,20 @@ Use the keypad or type digits and operators. **Enter** and **=** calculate. **Ba
 
 ## Follow a calculation
 
-Try **1 → 2 → + → 7 → =**.
+Press **Clear**, then **1 → 2 → + → 7 → − → 1 → =**. Watch the display after each press.
 
-| Button | What the code remembers | What you see |
+| Press | What the screen shows | What JavaScript remembers |
 | --- | --- | --- |
-| **1**, **2** | The digits are joined as text, so `"1" + "2"` produces `"12"`. | `12` |
-| **+** | Converts the entry to the number `12`, saves it and the operator, then starts a fresh entry. | `12` |
-| **7** | Stores `"7"` in the current entry. | `7` |
-| **=** | Converts `"7"` to a number and calls `operate("+", 12, 7)`. | `19` |
+| **1**, then **2** | `1`, then `12` | The current entry grows from `"1"` to `"12"`. |
+| **+** | `12` | Saves `12` as the first number and `+` as the operation. Clears the current entry for the next digit. |
+| **7** | `7` | Keeps `12` and `+` in memory. The current entry is now `"7"`. |
+| **−** | `19` | Finishes `12 + 7`, saves `19` as the new first number, and sets `−` as the next operation. Clears the current entry. |
+| **1** | `1` | Still has `19` and `−` in memory. The current entry is now `"1"`. |
+| **=** | `18` | Finishes `19 − 1`, keeps the result, and clears the pending operation. |
 
-The result stays available for follow-up math. Press **+ → 1 → =** to get **20**. Press a digit immediately after a result to start a new number.
+**How to read it.** Read one row per button press, starting with a cleared display. Pause at **7** and at the second **1**. Each new digit takes over the screen while the calculator keeps the earlier number in memory. At **−**, watch for **19** before pressing anything else. That one click finishes the addition and sets up the subtraction.
+
+**What you just did.** You followed `19` from the first result to the first number in the next calculation. That's why `19` is still used after the screen changes to `1`.
 
 ## Check the behavior
 
@@ -53,6 +57,15 @@ The result stays available for follow-up math. Press **+ → 1 → =** to get **
 | `0.5 + 0.25 =` | `0.75`. The calculator permits one decimal point per entry. |
 | Type `123`, then press **Backspace**. | `12`. |
 | Press **Clear** after any calculation. | `0`. Pending values and operations also reset. |
+
+## If you get stuck
+
+| What you see | What it means | What to check first |
+| --- | --- | --- |
+| `12 + 7` ends up as `127`. | The digits were joined as text when they should have been added as numbers. | Check where `calculate()` converts `currentInput` before calling `operate()`. |
+| Pressing `−` after `12 + 7` never shows `19`. | The second operator may be replacing `+` before the first pair runs. | Check that `chooseOperator()` finishes the pending calculation before saving the new operator. |
+
+**How to read it.** Use the chained calculation to find the first key where the display differs from the trace.
 
 ## Project files
 
