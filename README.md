@@ -1,4 +1,4 @@
-# Calculator
+# Project 05 · Calculator
 
 A browser calculator built for [The Odin Project’s Foundations Calculator project](https://www.theodinproject.com/lessons/foundations-calculator). The project brings together JavaScript functions, click events, DOM updates, and the logic needed to keep track of a calculation as the user enters it.
 
